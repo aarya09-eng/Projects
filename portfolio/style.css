@@ -1,0 +1,1223 @@
+/* ==========================================================================
+   Aarya | Portfolio — style.css
+   Dark, glassy theme with a violet → cyan accent.
+   Sections: 1 Tokens · 2 Base · 3 Nav · 4 Hero · 5 Shared · 6 Skills
+             7 Projects · 8 Education · 9 Certs · 10 Achievements
+             11 Activities · 12 Learning · 13 Contact · 14 Footer
+             15 Motion · 16 Responsive
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap");
+
+/* 1. TOKENS ---------------------------------------------------------------- */
+:root {
+  --bg: #070b18;
+  --bg-soft: #0d1326;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  --text: #eef1fb;
+  --muted: #9ba5c6;
+
+  --violet: #8b7bff;
+  --cyan: #22d3ee;
+  --pink: #ff7ab8;
+  --grad: linear-gradient(120deg, var(--violet), var(--cyan));
+
+  --radius: 20px;
+  --max: 1160px;
+
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* 2. BASE ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--violet);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Slim scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #263056;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--violet);
+}
+
+/* Every section shares the same responsive gutter and rhythm */
+section {
+  position: relative;
+  padding: 6.5rem max(1.5rem, calc((100% - var(--max)) / 2));
+}
+
+/* Alternate sections get a soft tint so the page has rhythm */
+section:nth-of-type(even) {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(139, 123, 255, 0.05) 50%,
+    transparent
+  );
+}
+
+/* 3. NAVIGATION ------------------------------------------------------------ */
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.85rem max(1.5rem, calc((100% - var(--max)) / 2));
+  background: rgba(7, 11, 24, 0.72);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--border);
+}
+
+#nav h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  flex-shrink: 0;
+}
+
+#nav h1::after {
+  content: ".";
+  color: var(--pink);
+  -webkit-text-fill-color: var(--pink);
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-links a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+/* 4. HERO ------------------------------------------------------------------ */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: 9rem;
+  padding-bottom: 5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Faint grid, faded toward the edges */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 35% 40%,
+    #000 15%,
+    transparent 70%
+  );
+  mask-image: radial-gradient(ellipse at 35% 40%, #000 15%, transparent 70%);
+}
+
+/* Slow-drifting colour orb */
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -8%;
+  top: 10%;
+  width: min(560px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 90deg,
+    var(--violet),
+    var(--cyan),
+    var(--pink),
+    var(--violet)
+  );
+  filter: blur(120px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: drift 20s ease-in-out infinite alternate;
+}
+
+.hero-content {
+  max-width: 780px;
+}
+
+.greeting {
+  display: inline-block;
+  padding: 0.4rem 1.1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #d3ceff;
+  background: rgba(139, 123, 255, 0.12);
+  border: 1px solid rgba(139, 123, 255, 0.3);
+  border-radius: 999px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 6.2vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 span {
+  display: block;
+  background: linear-gradient(
+    100deg,
+    var(--violet),
+    var(--cyan),
+    var(--pink),
+    var(--violet)
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 10s linear infinite;
+}
+
+.hero h2 {
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+  font-weight: 500;
+  color: #c9d1ee;
+  margin-bottom: 1.75rem;
+}
+
+.description {
+  max-width: 62ch;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.description strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 2rem;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #060914;
+  background: linear-gradient(
+    120deg,
+    var(--violet),
+    var(--cyan),
+    var(--violet)
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 12px 32px -12px rgba(139, 123, 255, 0.8);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background-position 0.6s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+  box-shadow: 0 18px 40px -12px rgba(34, 211, 238, 0.65);
+}
+
+.second-btn {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  box-shadow: none;
+}
+
+.second-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--cyan);
+  box-shadow: none;
+}
+
+/* 5. SHARED PIECES --------------------------------------------------------- */
+.section-title {
+  max-width: 660px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.section-title p {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1.05rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #cbc4ff;
+  background: rgba(139, 123, 255, 0.1);
+  border: 1px solid rgba(139, 123, 255, 0.32);
+  border-radius: 999px;
+}
+
+.section-title p::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+.section-title h2 {
+  margin: 1.1rem 0 0.9rem;
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.section-title span {
+  display: block;
+  color: var(--muted);
+}
+
+/* Glass card base, shared by every card-like block */
+.skill-category,
+.project-card,
+.timeline-content,
+.certificate,
+.achievement,
+.activity,
+.learning-item,
+.contact-item,
+.contact-form {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    transform 0.45s var(--ease),
+    border-color 0.3s,
+    box-shadow 0.45s var(--ease);
+}
+
+.skill-category:hover,
+.project-card:hover,
+.timeline-content:hover,
+.certificate:hover,
+.achievement:hover,
+.activity:hover,
+.learning-item:hover,
+.contact-item:hover {
+  border-color: rgba(139, 123, 255, 0.5);
+  box-shadow: 0 24px 60px -28px rgba(139, 123, 255, 0.55);
+}
+
+.project-card:hover,
+.certificate:hover,
+.achievement:hover,
+.activity:hover,
+.learning-item:hover,
+.contact-item:hover {
+  transform: translateY(-6px);
+}
+
+/* 6. SKILLS ---------------------------------------------------------------- */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 1.5rem;
+}
+
+.skills .section-title {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.skill-category {
+  padding: 1.75rem;
+}
+
+.skill-category h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.skill-category h3::before {
+  content: "";
+  width: 4px;
+  height: 1.1em;
+  border-radius: 4px;
+  background: var(--grad);
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.skill {
+  padding: 0.4rem 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ddd9ff;
+  background: rgba(139, 123, 255, 0.12);
+  border: 1px solid rgba(139, 123, 255, 0.28);
+  border-radius: 999px;
+  cursor: default;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.skill:hover {
+  transform: translateY(-3px);
+  color: #060914;
+  background: var(--grad);
+  border-color: transparent;
+}
+
+/* 7. PROJECTS -------------------------------------------------------------- */
+.project-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));
+  gap: 2rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--bg-soft);
+  transition: transform 0.9s var(--ease);
+}
+
+.project-card:hover img {
+  transform: scale(1.06);
+}
+
+.project-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 1rem;
+  padding: 1.75rem;
+  position: relative;
+  background: rgba(7, 11, 24, 0.55);
+}
+
+.project-content h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tech span {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #86e8f8;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 8px;
+}
+
+.project-content .buttons {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  gap: 0.75rem;
+}
+
+.project-content .buttons a {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 999px;
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.project-content .buttons a:first-child {
+  color: #060914;
+  background: var(--grad);
+}
+
+.project-content .buttons a:last-child {
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+}
+
+.project-content .buttons a:hover {
+  transform: translateY(-2px);
+}
+
+.project-content .buttons a:first-child:hover {
+  box-shadow: 0 10px 26px -10px rgba(34, 211, 238, 0.7);
+}
+
+.project-content .buttons a:last-child:hover {
+  border-color: var(--cyan);
+  background: var(--surface-hover);
+}
+
+/* 8. EDUCATION (timeline) -------------------------------------------------- */
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--violet), var(--cyan), transparent);
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 3.25rem;
+  margin-bottom: 2rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 3px;
+  top: 1.8rem;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--grad);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px rgba(139, 123, 255, 0.5);
+}
+
+/* The current chapter pulses once in a while */
+.timeline-item:first-child .timeline-dot {
+  animation: pulse 2.4s ease-out infinite;
+}
+
+.timeline-content {
+  padding: 1.6rem 1.9rem;
+}
+
+.timeline-year {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #86e8f8;
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 999px;
+}
+
+.timeline-content h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.timeline-content h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #c4bcff;
+}
+
+.timeline-content p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* 9. CERTIFICATIONS -------------------------------------------------------- */
+.certification-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+}
+
+.certificate {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+}
+
+.certificate::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 1.1rem;
+  font-weight: 700;
+  color: #060914;
+  background: var(--grad);
+  border-radius: 12px;
+}
+
+.certificate h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.certificate p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.4rem;
+}
+
+.certificate-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.5rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.certificate-btn:hover {
+  color: #060914;
+  background: var(--grad);
+  border-color: transparent;
+}
+
+/* 10. ACHIEVEMENTS --------------------------------------------------------- */
+.achievement-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 1.5rem;
+}
+
+.achievement {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.75rem;
+}
+
+.achievement-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  font-size: 1.9rem;
+  background: linear-gradient(
+    135deg,
+    rgba(139, 123, 255, 0.28),
+    rgba(34, 211, 238, 0.2)
+  );
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+}
+
+.achievement h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.achievement p {
+  color: var(--muted);
+  font-size: 0.97rem;
+}
+
+.achievement span {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #86e8f8;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 999px;
+}
+
+/* 11. ACTIVITIES ----------------------------------------------------------- */
+.activity-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.activity {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem 1.75rem 1.75rem 2.1rem;
+}
+
+.activity::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--violet), var(--cyan));
+}
+
+.activity h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.activity p {
+  color: #c9d1ee;
+}
+
+.activity span {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* 12. CURRENTLY LEARNING --------------------------------------------------- */
+.learning-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1.5rem;
+}
+
+.learning-item {
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.learning-item span {
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 1.1rem;
+  font-size: 1.9rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  transition:
+    transform 0.5s var(--ease),
+    background 0.3s;
+}
+
+.learning-item:hover span {
+  transform: scale(1.1) rotate(-6deg);
+  background: rgba(139, 123, 255, 0.2);
+}
+
+.learning-item h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.learning-item p {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+
+/* 13. CONTACT -------------------------------------------------------------- */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.contact-item {
+  padding: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+.contact-item span {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 2rem;
+}
+
+.contact-item h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contact-item a {
+  color: var(--cyan);
+  font-size: 0.95rem;
+  word-break: break-word;
+  transition: color 0.25s;
+}
+
+.contact-item a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-item p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s;
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #7480a4;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(139, 123, 255, 0.2);
+}
+
+.contact-form button {
+  padding: 1rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #060914;
+  background: linear-gradient(
+    120deg,
+    var(--violet),
+    var(--cyan),
+    var(--violet)
+  );
+  background-size: 200% 100%;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: 0 12px 32px -14px rgba(139, 123, 255, 0.8);
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background-position 0.6s var(--ease);
+}
+
+.contact-form button:hover {
+  transform: translateY(-3px);
+  background-position: 100% 0;
+  box-shadow: 0 18px 40px -14px rgba(34, 211, 238, 0.65);
+}
+
+.contact-form button:active {
+  transform: translateY(0);
+}
+
+/* 14. FOOTER --------------------------------------------------------------- */
+footer {
+  padding: 4rem 1.5rem 3rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, transparent, rgba(139, 123, 255, 0.07));
+}
+
+footer h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+footer p {
+  margin: 0.5rem 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  padding: 0.5rem 1.3rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition:
+    color 0.25s,
+    border-color 0.25s,
+    background 0.25s,
+    transform 0.3s var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  border-color: var(--cyan);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+/* 15. MOTION --------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 48px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 250% 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-80px, 60px) scale(1.15);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow:
+      0 0 0 2px rgba(139, 123, 255, 0.5),
+      0 0 0 2px rgba(34, 211, 238, 0.6);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(139, 123, 255, 0.5),
+      0 0 0 16px rgba(34, 211, 238, 0);
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* One orchestrated entrance for the hero */
+.hero-content > * {
+  animation: rise 0.9s var(--ease) both;
+}
+.hero-content > :nth-child(1) {
+  animation-delay: 0.05s;
+}
+.hero-content > :nth-child(2) {
+  animation-delay: 0.15s;
+}
+.hero-content > :nth-child(3) {
+  animation-delay: 0.25s;
+}
+.hero-content > :nth-child(4) {
+  animation-delay: 0.35s;
+}
+.hero-content > :nth-child(5) {
+  animation-delay: 0.45s;
+}
+.hero-content > :nth-child(6) {
+  animation-delay: 0.55s;
+}
+.hero-content > :nth-child(7) {
+  animation-delay: 0.65s;
+}
+
+/* Scroll-driven effects (no JS). Browsers without support skip them. */
+@supports (animation-timeline: view()) {
+  /* Reading-progress bar */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 200;
+    background: linear-gradient(90deg, var(--violet), var(--cyan), var(--pink));
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: progress linear forwards;
+    animation-timeline: scroll(root block);
+  }
+
+  /* Content eases in as it enters the viewport */
+  .section-title,
+  .skill-category,
+  .project-card,
+  .timeline-item,
+  .certificate,
+  .achievement,
+  .activity,
+  .learning-item,
+  .contact-item,
+  .contact-form {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 16. RESPONSIVE ----------------------------------------------------------- */
+@media (max-width: 900px) {
+  #nav {
+    gap: 1rem;
+    padding-block: 0.7rem;
+  }
+
+  #nav h1 {
+    font-size: 1.3rem;
+  }
+
+  /* Links scroll sideways instead of wrapping; fade the right edge as a hint */
+  .nav-links {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+    padding-right: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 1rem;
+  }
+
+  section {
+    padding-block: 4.5rem;
+  }
+
+  .hero {
+    padding-top: 7.5rem;
+  }
+
+  .section-title {
+    margin-bottom: 2.5rem;
+  }
+
+  .buttons .btn {
+    flex: 1 1 100%;
+  }
+
+  .project-container {
+    gap: 1.5rem;
+  }
+
+  .achievement {
+    flex-direction: column;
+  }
+
+  .timeline-item {
+    padding-left: 2.75rem;
+  }
+
+  .timeline-content {
+    padding: 1.25rem 1.35rem;
+  }
+
+  .contact-form {
+    padding: 1.35rem;
+  }
+}
